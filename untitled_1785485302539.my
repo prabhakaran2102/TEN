@@ -1,0 +1,4 @@
+// New Source File
+# Translated Python Code
+for i in range(0, 10 + 1):
+    print(i)

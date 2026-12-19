@@ -1,0 +1,214 @@
+.ide-toolbar {
+  height: 46px;
+  background-color: var(--bg-toolbar);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  user-select: none;
+  z-index: 100;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  transition: all 0.25s ease;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-brand);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text-bright);
+  letter-spacing: 0.8px;
+  padding-right: 16px;
+  border-right: 1px solid var(--border-color);
+}
+
+.brand-icon-wrapper {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.brand-tag {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background-color: var(--accent-run-bg);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-accent);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-left: 2px;
+}
+
+.toolbar-menu-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-item {
+  position: relative;
+}
+
+.toolbar-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  border: 1px solid transparent;
+}
+
+.toolbar-button:hover,
+.toolbar-button.active {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+  border-color: var(--border-color);
+}
+
+/* Glowing Run Capsule Button */
+.run-button {
+  background: var(--accent-run-bg);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 12px var(--accent-glow);
+  transition: all 0.2s ease;
+}
+
+.run-button:hover {
+  background: var(--accent-primary);
+  color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+/* Theme Toggle Capsule */
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-color);
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(250, 204, 21, 0.15);
+  min-width: 190px;
+  padding: 6px 0;
+  z-index: 1000;
+  animation: slideUp 0.15s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: var(--text-main);
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--accent-primary);
+  color: #000000;
+  font-weight: 700;
+}
+
+.dropdown-shortcut {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-left: 12px;
+}
+
+.dropdown-item:hover .dropdown-shortcut {
+  color: #000000;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 4px 0;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  background-color: var(--bg-card);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.dot-online {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
+}

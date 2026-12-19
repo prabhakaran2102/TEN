@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root,
+[data-theme="dark"] {
+  /* Main Dark Color Tokens with Yellow Accent (#facc15) */
+  --bg-app: #000000;
+  /* Obsidian Pure Black */
+  --bg-toolbar: #0c0c10;
+  /* Floating Dock Bar */
+  --bg-sidebar: #0e0e14;
+  /* Floating Vertical Strip */
+  --bg-panel: #12121a;
+  /* Explorer / Search Panel */
+  --bg-editor: #181822;
+  /* Futuristic Dark Slate Grey Code Editor */
+  --bg-editor-gutter: #13131c;
+  /* Gutter line strip */
+  --bg-terminal: #101018;
+  /* Terminal drawer */
+  --bg-aichat: #12121a;
+  /* AI Assistant side panel */
+  --bg-tab-active: #181822;
+  /* Active file tab */
+  --bg-tab-inactive: #0e0e14;
+  /* Inactive file tab */
+  --bg-card: #1c1c28;
+  /* Cards & Input boxes */
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-active: rgba(250, 204, 21, 0.15);
+
+  /* Border & Glow Tokens */
+  --border-color: #2a2a3a;
+  --border-subtle: #1e1e2c;
+  --border-accent: #facc15;
+  --accent-glow: rgba(250, 204, 21, 0.35);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  /* Typography Colors */
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-bright: #ffffff;
+
+  /* Main Primary Accent Theme Color: Yellow (#facc15) */
+  --accent-primary: #facc15;
+  --accent-primary-hover: #fde047;
+  --accent-run: #facc15;
+  --accent-run-bg: rgba(250, 204, 21, 0.18);
+  --accent-run-hover: rgba(250, 204, 21, 0.3);
+  --accent-ai: #facc15;
+  --accent-warning: #f59e0b;
+  --accent-error: #ef4444;
+  --accent-info: #38bdf8;
+
+  /* Syntax Highlighting Colors for TEN */
+  --syn-keyword: #facc15;
+  --syn-type: #38bdf8;
+  --syn-fn: #fbbf24;
+  --syn-builtin: #f43f5e;
+  --syn-string: #6ee7b7;
+  --syn-number: #c084fc;
+  --syn-comment: #64748b;
+  --syn-operator: #facc15;
+  --syn-identifier: #f8fafc;
+
+  /* Font Families */
+  --font-brand: 'Outfit', 'Inter', sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+  --bg-app: #e5e7eb;
+  --bg-toolbar: #f3f4f6;
+  --bg-sidebar: #e5e7eb;
+  --bg-panel: #f9fafb;
+  --bg-editor: #ffffff;
+  --bg-editor-gutter: #f3f4f6;
+  --bg-terminal: #f3f4f6;
+  --bg-aichat: #f9fafb;
+  --bg-tab-active: #ffffff;
+  --bg-tab-inactive: #e5e7eb;
+  --bg-card: #ffffff;
+  --bg-hover: rgba(0, 0, 0, 0.06);
+  --bg-active: rgba(217, 119, 6, 0.15);
+
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --border-accent: #d97706;
+  --accent-glow: rgba(217, 119, 6, 0.25);
+
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --text-bright: #0f172a;
+
+  --accent-primary: #d97706;
+  --accent-primary-hover: #b45309;
+  --accent-run: #d97706;
+  --accent-run-bg: rgba(217, 119, 6, 0.15);
+  --accent-run-hover: rgba(217, 119, 6, 0.25);
+  --accent-ai: #d97706;
+  --accent-warning: #d97706;
+  --accent-error: #dc2626;
+  --accent-info: #0284c7;
+
+  --syn-keyword: #d97706;
+  --syn-type: #0284c7;
+  --syn-fn: #b45309;
+  --syn-builtin: #dc2626;
+  --syn-string: #059669;
+  --syn-number: #7c3aed;
+  --syn-comment: #64748b;
+  --syn-operator: #d97706;
+  --syn-identifier: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a4c;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Floating Tooltips */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  background: var(--bg-card);
+  color: var(--text-bright);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 10px var(--accent-glow);
+  z-index: 1000;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(12px);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}

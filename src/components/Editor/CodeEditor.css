@@ -1,0 +1,187 @@
+.code-editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-editor);
+  border: 1px solid var(--border-color);
+  border-radius: 0 14px 14px 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.25s ease;
+}
+
+.editor-wrapper {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: auto;
+  font-family: var(--font-code);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.editor-gutter {
+  width: 52px;
+  background-color: var(--bg-editor-gutter);
+  border-right: 1px solid var(--border-subtle);
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 14px;
+  user-select: none;
+  color: var(--text-dim);
+  font-family: var(--font-code);
+  font-size: 12px;
+}
+
+.line-number {
+  height: 22.27px;
+  /* sync with line-height 1.65 * 13.5px */
+  display: flex;
+  align-items: center;
+}
+
+.editor-text-area-container {
+  flex: 1;
+  position: relative;
+  min-height: 100%;
+}
+
+.editor-textarea,
+.editor-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px;
+  font-family: var(--font-code);
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre;
+  word-break: normal;
+  tab-size: 4;
+  margin: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: auto;
+}
+
+.editor-textarea {
+  color: transparent;
+  background: transparent;
+  caret-color: var(--accent-primary);
+  z-index: 2;
+}
+
+.editor-highlight {
+  color: var(--text-main);
+  background: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Syntax Highlighting Classes for MyLang */
+.token-keyword {
+  color: var(--syn-keyword);
+  font-weight: 700;
+}
+
+.token-type {
+  color: var(--syn-type);
+  font-weight: 600;
+}
+
+.token-fn {
+  color: var(--syn-fn);
+  font-weight: 600;
+}
+
+.token-builtin {
+  color: var(--syn-builtin);
+  font-weight: 600;
+}
+
+.token-string {
+  color: var(--syn-string);
+}
+
+.token-number {
+  color: var(--syn-number);
+}
+
+.token-comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.token-operator {
+  color: var(--syn-operator);
+  font-weight: 700;
+}
+
+.token-identifier {
+  color: var(--syn-identifier);
+}
+
+/* Editor Footer Status Bar */
+.editor-status-bar {
+  height: 28px;
+  background-color: var(--bg-toolbar);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 11px;
+  color: var(--text-dim);
+  user-select: none;
+  font-weight: 500;
+}
+
+.editor-status-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-editor-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  gap: 14px;
+}
+
+.empty-editor-icon {
+  color: var(--accent-primary);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+
+.empty-editor-title {
+  font-family: var(--font-brand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.editor-search-match {
+  background-color: var(--accent-run-bg);
+  color: #ffffff;
+  text-shadow: 0 0 1px #000;
+  border-bottom: 2px solid var(--accent-primary);
+  border-radius: 2px;
+  padding: 0 1px;
+}
